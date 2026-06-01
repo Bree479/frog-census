@@ -20,12 +20,257 @@
             padding: 0;
             margin: 0;
         }
+        
+        /* Title Banner */
+        .map-title {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: linear-gradient(135deg, #1b5e20, #4caf50);
+            padding: 12px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            border-bottom: 3px solid #2e7d32;
+            pointer-events: none;
+        }
+        .map-title h2 {
+            margin: 0;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .map-title p {
+            margin: 5px 0 0;
+            color: #c8e6c9;
+            font-size: 13px;
+        }
+        
+        /* Custom Legend Panel */
+        .custom-legend {
+            position: absolute;
+            bottom: 30px;
+            right: 10px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.25);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 12px;
+            max-height: 350px;
+            overflow-y: auto;
+            min-width: 220px;
+            border-left: 4px solid #4caf50;
+        }
+        .custom-legend h4 {
+            margin: 0 0 10px;
+            font-size: 15px;
+            color: #1b5e20;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 2px solid #c8e6c9;
+            padding-bottom: 8px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            padding: 3px 0;
+            border-bottom: 1px dotted #e0e0e0;
+        }
+        .legend-item:last-child {
+            border-bottom: none;
+        }
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 1.5px solid #333;
+            flex-shrink: 0;
+        }
+        .legend-label {
+            color: #333;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        .legend-count {
+            color: #888;
+            font-size: 10px;
+            margin-left: auto;
+        }
+        
+        /* Frog Popup Styling */
+        .frog-popup {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-width: 200px;
+        }
+        .frog-popup h4 {
+            margin: 0 0 10px;
+            color: #1b5e20;
+            font-size: 16px;
+            border-bottom: 2px solid #4caf50;
+            padding-bottom: 5px;
+        }
+        .frog-popup table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .frog-popup table tr {
+            border-bottom: 1px solid #e8f5e9;
+        }
+        .frog-popup table tr:last-child {
+            border-bottom: none;
+        }
+        .frog-popup table td {
+            padding: 7px 8px;
+            font-size: 13px;
+        }
+        .frog-popup .label {
+            font-weight: bold;
+            color: #555;
+            width: 45%;
+        }
+        .frog-popup .value {
+            color: #333;
+        }
+        .frog-popup .species-name {
+            font-style: italic;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        /* Hide default leaflet layers control - we use custom legend instead */
+        .leaflet-control-layers {
+            display: none !important;
+        }
+        
+        /* Scrollbar styling for legend */
+        .custom-legend::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-legend::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-legend::-webkit-scrollbar-thumb {
+            background: #4caf50;
+            border-radius: 10px;
+        }
         </style>
-        <title></title>
+        <title>🐸 Frog Census – Interactive Web Map</title>
     </head>
     <body>
-        <div id="map">
+        <!-- Title Banner -->
+        <div class="map-title">
+            <h2>🐸 Frog Census – Victoria, Australia</h2>
+            <p>Species Observations • Interactive Map • 2025</p>
         </div>
+        
+        <!-- Custom Legend Panel -->
+        <div class="custom-legend" id="customLegend">
+            <h4>🐸 Frog Species Legend</h4>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #d83731;"></div>
+                <span class="legend-label">Alpine Whistling Tree Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #2c29d9;"></div>
+                <span class="legend-label">Brown Toadlet</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #ec7242;"></div>
+                <span class="legend-label">Common Spadefoot Toad</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #592ed0;"></div>
+                <span class="legend-label">Dendy's Toadlet</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #58ec82;"></div>
+                <span class="legend-label">Eastern Banjo Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #71cced;"></div>
+                <span class="legend-label">Eastern Common Froglet</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #67ecee;"></div>
+                <span class="legend-label">Eastern Dwarf Tree Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #963beb;"></div>
+                <span class="legend-label">Eastern Sign-bearing Froglet</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #dc6a83;"></div>
+                <span class="legend-label">Growling Grass Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #2e81da;"></div>
+                <span class="legend-label">Growling Grass Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #80e528;"></div>
+                <span class="legend-label">Peron's Tree Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #a4dd13;"></div>
+                <span class="legend-label">Peron's Tree Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #ca6db0;"></div>
+                <span class="legend-label">Plains Brown Tree Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #edd88e;"></div>
+                <span class="legend-label">Red-groined Froglet</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #d456d0;"></div>
+                <span class="legend-label">Rocky River (Lesueur's) Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e8891d;"></div>
+                <span class="legend-label">Southern Brown Tree Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #f04c99;"></div>
+                <span class="legend-label">Southern Leaf Green Tree Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #55e95a;"></div>
+                <span class="legend-label">Southern Toadlet</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #c979e2;"></div>
+                <span class="legend-label">Spotted Marsh Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #3fe412;"></div>
+                <span class="legend-label">Striped Marsh Frog</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #7793f0;"></div>
+                <span class="legend-label">Tasmanian Smooth Froglet</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #1aed87;"></div>
+                <span class="legend-label">Victorian Smooth Froglet</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #10ca9f;"></div>
+                <span class="legend-label">Whistling Tree Frog</span>
+            </div>
+        </div>
+        
+        <div id="map"></div>
+        
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
@@ -44,7 +289,6 @@
         var highlightLayer;
         function highlightFeature(e) {
             highlightLayer = e.target;
-
             if (e.target.feature.geometry.type === 'LineString' || e.target.feature.geometry.type === 'MultiLineString') {
               highlightLayer.setStyle({
                 color: 'rgba(255, 255, 0, 1.00)',
@@ -57,76 +301,20 @@
             }
             highlightLayer.openPopup();
         }
+        
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-39.125577316361394,142.39829336854436],[-36.899245123795055,147.51683216243947]]);
+        }).fitBounds([[-39.12557395939883,142.19683101327107],[-36.891703823387004,147.71923116315543]]);
         var hash = new L.Hash(map);
+        
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
-        // remove popup's row if "visible-with-data"
-        function removeEmptyRowsFromPopupContent(content, feature) {
-         var tempDiv = document.createElement('div');
-         tempDiv.innerHTML = content;
-         var rows = tempDiv.querySelectorAll('tr');
-         for (var i = 0; i < rows.length; i++) {
-             var td = rows[i].querySelector('td.visible-with-data');
-             var key = td ? td.id : '';
-             if (td && td.classList.contains('visible-with-data') && feature.properties[key] == null) {
-                 rows[i].parentNode.removeChild(rows[i]);
-             }
-         }
-         return tempDiv.innerHTML;
-        }
-        // modify popup if contains media
-        function addClassToPopupIfMedia(content, popup) {
-            var tempDiv = document.createElement('div');
-            tempDiv.innerHTML = content;
-            var imgTd = tempDiv.querySelector('td img');
-            if (imgTd) {
-                var src = imgTd.getAttribute('src');
-                if (/\.(jpg|jpeg|png|gif|bmp|webp|avif)$/i.test(src)) {
-                    popup._contentNode.classList.add('media');
-                    setTimeout(function() {
-                        popup.update();
-                    }, 10);
-                } else if (/\.(mp3|wav|ogg|aac)$/i.test(src)) {
-                    var audio = document.createElement('audio');
-                    audio.controls = true;
-                    audio.src = src;
-                    imgTd.parentNode.replaceChild(audio, imgTd);
-                    popup._contentNode.classList.add('media');
-                    setTimeout(function() {
-                        popup.setContent(tempDiv.innerHTML);
-                        popup.update();
-                    }, 10);
-                } else if (/\.(mp4|webm|ogg|mov)$/i.test(src)) {
-                    var video = document.createElement('video');
-                    video.controls = true;
-                    video.src = src;
-                    video.style.width = "400px";
-                    video.style.height = "300px";
-                    video.style.maxHeight = "60vh";
-                    video.style.maxWidth = "60vw";
-                    imgTd.parentNode.replaceChild(video, imgTd);
-                    popup._contentNode.classList.add('media');
-                    // Aggiorna il popup quando il video carica i metadati
-                    video.addEventListener('loadedmetadata', function() {
-                        popup.update();
-                    });
-                    setTimeout(function() {
-                        popup.setContent(tempDiv.innerHTML);
-                        popup.update();
-                    }, 10);
-                } else {
-                    popup._contentNode.classList.remove('media');
-                }
-            } else {
-                popup._contentNode.classList.remove('media');
-            }
-        }
+        
         var zoomControl = L.control.zoom({
             position: 'topleft'
         }).addTo(map);
+        
         var measureControl = new L.Control.Measure({
             position: 'topleft',
             primaryLengthUnit: 'meters',
@@ -137,20 +325,23 @@
         measureControl.addTo(map);
         document.getElementsByClassName('leaflet-control-measure-toggle')[0].innerHTML = '';
         document.getElementsByClassName('leaflet-control-measure-toggle')[0].className += ' fas fa-ruler';
+        
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
-        map.createPane('pane_GoogleSatellite_0');
-        map.getPane('pane_GoogleSatellite_0').style.zIndex = 400;
-        var layer_GoogleSatellite_0 = L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
-            pane: 'pane_GoogleSatellite_0',
+        
+        map.createPane('pane_GoogleMaps_0');
+        map.getPane('pane_GoogleMaps_0').style.zIndex = 400;
+        
+        var layer_GoogleMaps_0 = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+            pane: 'pane_GoogleMaps_0',
             opacity: 1.0,
             attribution: '',
             minZoom: 1,
             maxZoom: 28,
         });
-        layer_GoogleSatellite_0;
-        map.addLayer(layer_GoogleSatellite_0);
+        map.addLayer(layer_GoogleMaps_0);
+        
         function pop_Frog_census_1(feature, layer) {
             layer.on({
                 mouseout: function(e) {
@@ -169,421 +360,58 @@
                 },
                 mouseover: highlightFeature,
             });
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Unique_ID'] !== null ? autolinker.link(String(feature.properties['Unique_ID']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Date</th>\
-                        <td>' + (feature.properties['Date'] !== null ? autolinker.link(String(feature.properties['Date']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Time_Start'] !== null ? autolinker.link(String(feature.properties['Time_Start']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Latitude'] !== null ? autolinker.link(String(feature.properties['Latitude']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Longitude'] !== null ? autolinker.link(String(feature.properties['Longitude']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Type_of_ob</th>\
-                        <td>' + (feature.properties['Type_of_ob'] !== null ? autolinker.link(String(feature.properties['Type_of_ob']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Scientific</th>\
-                        <td>' + (feature.properties['Scientific'] !== null ? autolinker.link(String(feature.properties['Scientific']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <th scope="row">Common_nam</th>\
-                        <td>' + (feature.properties['Common_nam'] !== null ? autolinker.link(String(feature.properties['Common_nam']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['Number'] !== null ? autolinker.link(String(feature.properties['Number']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
+            
+            // Clean Popup Content
+            var commonName = feature.properties['Common_nam'] !== null ? String(feature.properties['Common_nam']) : 'Unknown';
+            var scientificName = feature.properties['Scientific'] !== null ? String(feature.properties['Scientific']) : 'N/A';
+            var obsType = feature.properties['Type_of_ob'] !== null ? String(feature.properties['Type_of_ob']) : 'N/A';
+            var obsDate = feature.properties['Date'] !== null ? String(feature.properties['Date']) : 'N/A';
+            
+            var popupContent = '<div class="frog-popup">' +
+                    '<h4>🐸 ' + commonName + '</h4>' +
+                    '<table>' +
+                    '<tr><td class="label">Common Name:</td><td class="value"><strong>' + commonName + '</strong></td></tr>' +
+                    '<tr><td class="label">Scientific Name:</td><td class="value species-name">' + scientificName + '</td></tr>' +
+                    '<tr><td class="label">Observation Type:</td><td class="value">' + obsType + '</td></tr>' +
+                    '<tr><td class="label">Date:</td><td class="value">' + obsDate + '</td></tr>' +
+                    '</table>' +
+                    '</div>';
+            
+            layer.bindPopup(popupContent, { maxHeight: 400, className: 'frog-popup-container' });
         }
 
         function style_Frog_census_1_0(feature) {
             switch(String(feature.properties['Common_nam'])) {
-                case 'Alpine Whistling Tree Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(60,205,174,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Brown Toadlet':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(205,117,217,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Common Spadefoot Toad':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(168,227,104,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Dendy\'s Toadlet':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(106,228,62,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Eastern Banjo Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(100,37,218,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Eastern Common Froglet':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(216,167,53,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Eastern Dwarf Tree Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(209,66,78,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Eastern Sign-bearing Froglet':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(16,48,205,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Growling grass frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(126,160,208,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Growling Grass Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(93,198,202,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Peron\'s Tree Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(29,224,81,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Peronâ€™s Tree Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(227,126,186,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Plains Brown Tree Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(227,101,72,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Red-groined Froglet':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(226,105,148,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Rocky River (Lesueur\'s) Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(217,211,95,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Southern Brown Tree Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(173,207,50,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Southern Leaf Green Tree Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(82,68,203,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Southern Toadlet':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(102,180,216,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Spotted Marsh Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(205,158,122,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Striped Marsh Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(81,224,155,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Tasmanian Smooth Froglet':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(54,202,54,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Victorian Smooth Froglet':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(162,48,233,1.0)',
-                interactive: true,
-            }
-                    break;
-                case 'Whistling Tree Frog':
-                    return {
-                pane: 'pane_Frog_census_1',
-                radius: 4.0,
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1,
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(226,92,208,1.0)',
-                interactive: true,
-            }
-                    break;
+                case 'Alpine Whistling Tree Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(216,55,49,1.0)', interactive: true };
+                case 'Brown Toadlet': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(44,41,217,1.0)', interactive: true };
+                case 'Common Spadefoot Toad': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(236,114,66,1.0)', interactive: true };
+                case 'Dendy\'s Toadlet': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(89,46,208,1.0)', interactive: true };
+                case 'Eastern Banjo Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(88,236,130,1.0)', interactive: true };
+                case 'Eastern Common Froglet': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(113,204,237,1.0)', interactive: true };
+                case 'Eastern Dwarf Tree Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(103,236,238,1.0)', interactive: true };
+                case 'Eastern Sign-bearing Froglet': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(150,59,235,1.0)', interactive: true };
+                case 'Growling grass frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(220,106,131,1.0)', interactive: true };
+                case 'Growling Grass Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(46,129,218,1.0)', interactive: true };
+                case 'Peron\'s Tree Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(128,229,40,1.0)', interactive: true };
+                case 'Peronâ€™s Tree Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(164,221,19,1.0)', interactive: true };
+                case 'Plains Brown Tree Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(202,109,176,1.0)', interactive: true };
+                case 'Red-groined Froglet': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(237,216,142,1.0)', interactive: true };
+                case 'Rocky River (Lesueur\'s) Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(212,86,208,1.0)', interactive: true };
+                case 'Southern Brown Tree Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(232,137,29,1.0)', interactive: true };
+                case 'Southern Leaf Green Tree Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(240,76,153,1.0)', interactive: true };
+                case 'Southern Toadlet': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(85,233,90,1.0)', interactive: true };
+                case 'Spotted Marsh Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(201,121,226,1.0)', interactive: true };
+                case 'Striped Marsh Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(63,228,18,1.0)', interactive: true };
+                case 'Tasmanian Smooth Froglet': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(119,147,240,1.0)', interactive: true };
+                case 'Victorian Smooth Froglet': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(26,237,135,1.0)', interactive: true };
+                case 'Whistling Tree Frog': return { pane: 'pane_Frog_census_1', radius: 4.0, opacity: 1, color: 'rgba(35,35,35,1.0)', dashArray: '', lineCap: 'butt', lineJoin: 'miter', weight: 1, fill: true, fillOpacity: 1, fillColor: 'rgba(16,202,159,1.0)', interactive: true };
             }
         }
+        
         map.createPane('pane_Frog_census_1');
         map.getPane('pane_Frog_census_1').style.zIndex = 401;
         map.getPane('pane_Frog_census_1').style['mix-blend-mode'] = 'normal';
+        
         var layer_Frog_census_1 = new L.geoJson(json_Frog_census_1, {
             attribution: '',
             interactive: true,
@@ -592,21 +420,22 @@
             pane: 'pane_Frog_census_1',
             onEachFeature: pop_Frog_census_1,
             pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
                 return L.circleMarker(latlng, style_Frog_census_1_0(feature));
             },
         });
+        
         bounds_group.addLayer(layer_Frog_census_1);
         map.addLayer(layer_Frog_census_1);
+        
         setBounds();
+        
+        // Species Search Control
         map.addControl(new L.Control.Search({
             layer: layer_Frog_census_1,
             initial: false,
             hideMarkerOnCollapse: true,
             propertyName: 'Common_nam'}));
+        
         if (typeof url === 'undefined') {
             document.getElementsByClassName('search-button')[0].className += ' fa fa-binoculars';
         } else {
